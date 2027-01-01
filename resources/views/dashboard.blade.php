@@ -1,0 +1,14 @@
+@extends('layouts.app')
+@section('title', 'Dashboard')
+@section('page-heading', 'Dashboard')
+@section('content')
+<div class="welcome-row"><div><h2>Selamat datang, {{ auth()->user()->name }} 👋</h2><p>Berikut ringkasan aktivitas penggajian perusahaan.</p></div><span class="date-pill">{{ now()->locale('id')->translatedFormat('l, d F Y') }}</span></div>
+<div class="stats-grid">
+    <article class="stat-card"><div class="stat-icon blue">♙</div><span>Total karyawan aktif</span><strong>{{ number_format($activeEmployees) }}</strong><small>{{ $inactiveEmployees }} karyawan nonaktif</small></article>
+    <article class="stat-card"><div class="stat-icon green">▤</div><span>Periode penggajian</span><strong>{{ number_format($periodCount) }}</strong><small>Periode tercatat di sistem</small></article>
+    <article class="stat-card"><div class="stat-icon amber">Rp</div><span>Total gaji bersih terakhir</span><strong class="stat-money">Rp {{ number_format($totalNet, 0, ',', '.') }}</strong><small>{{ $latestProcessed?->label ?? 'Belum ada payroll diproses' }}</small></article>
+</div>
+<div class="dashboard-grid"><section class="panel"><div class="panel-heading"><div><h3>Periode penggajian</h3><p>Status proses payroll terbaru</p></div><a class="text-link" href="{{ route('payroll.index') }}">Lihat semua →</a></div><div class="table-wrap"><table><thead><tr><th>Periode</th><th>Status</th><th>Jumlah slip</th><th></th></tr></thead><tbody>@forelse ($latestPeriods as $period)<tr><td><strong>{{ $period->label }}</strong></td><td><span class="status {{ $period->status }}">{{ $period->status === 'processed' ? 'Diproses' : 'Draft' }}</span></td><td>{{ $period->payroll_items_count }}</td><td><a class="row-link" href="{{ route('payroll.show', $period) }}">Detail</a></td></tr>@empty<tr><td colspan="4" class="empty">Belum ada periode penggajian.</td></tr>@endforelse</tbody></table></div></section>
+<section class="panel"><div class="panel-heading"><div><h3>Karyawan terbaru</h3><p>Data karyawan yang masuk ke sistem</p></div><a class="text-link" href="{{ route('employees.index') }}">Kelola →</a></div><div class="employee-list">@forelse ($recentEmployees as $employee)<div class="employee-row"><div class="person-avatar">{{ strtoupper(substr($employee->full_name, 0, 1)) }}</div><div class="person-info"><strong>{{ $employee->full_name }}</strong><small>{{ $employee->position }} · {{ $employee->department }}</small></div><span class="status {{ $employee->is_active ? 'processed' : 'draft' }}">{{ $employee->is_active ? 'Aktif' : 'Nonaktif' }}</span></div>@empty<div class="empty">Belum ada karyawan.</div>@endforelse</div></section></div>
+<div class="info-banner"><span class="info-icon">i</span><div><strong>Catatan simulasi penggajian</strong><p>Rumus payroll pada aplikasi ini disederhanakan untuk kebutuhan demonstrasi. Pajak, BPJS, THR, dan aturan perusahaan belum dihitung.</p></div></div>
+@endsection
