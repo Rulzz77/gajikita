@@ -36,7 +36,7 @@ php artisan gajikita:profile 25
 php artisan serve
 ```
 
-Test menggunakan SQLite in-memory (pastikan `pdo_sqlite` aktif). Profiling mencatat waktu query aktual di komputer yang menjalankannya; jangan menyalin angka dari lingkungan lain.
+Test menggunakan SQLite in-memory (pastikan `pdo_sqlite` aktif). GitHub Actions memvalidasi manifest Composer, memasang dependency, lalu menjalankan suite PHPUnit pada setiap pull request ke `main`. Profiling mencatat waktu query aktual di komputer yang menjalankannya; jangan menyalin angka dari lingkungan lain.
 
 ## Pemetaan BNSP
 Pemetaan 10 unit kompetensi: `docs/MAPPING_UNIT_BNSP.md`. Algoritma: `docs/ALGORITMA_PENGGAJIAN.md`. SQL demonstrasi: `database/queries_demo.sql`. Alur presentasi: `docs/SKRIP_DEMO_15_MENIT.md`.
