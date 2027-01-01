@@ -1,0 +1,10 @@
+erDiagram
+    USERS { bigint id PK string name string email string password }
+    EMPLOYEES { bigint id PK string employee_code UK string full_name string department string position decimal basic_salary decimal position_allowance decimal transport_allowance boolean is_active }
+    PAYROLL_PERIODS { bigint id PK tinyint period_month smallint period_year string status datetime processed_at }
+    ATTENDANCE_SUMMARIES { bigint id PK bigint employee_id FK bigint payroll_period_id FK int present_days decimal overtime_hours int unpaid_leave_days decimal bonus decimal other_deductions }
+    PAYROLL_ITEMS { bigint id PK bigint payroll_period_id FK bigint employee_id FK string employee_code string employee_name decimal gross_salary decimal net_salary }
+    EMPLOYEES ||--o{ ATTENDANCE_SUMMARIES : records
+    PAYROLL_PERIODS ||--o{ ATTENDANCE_SUMMARIES : contains
+    EMPLOYEES ||--o{ PAYROLL_ITEMS : receives
+    PAYROLL_PERIODS ||--o{ PAYROLL_ITEMS : produces
